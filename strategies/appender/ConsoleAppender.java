@@ -4,12 +4,13 @@ import java.text.Normalizer.Form;
 
 import LoggerSystem.entities.LogMessage;
 import LoggerSystem.strategies.formatter.Formatter;
+import LoggerSystem.strategies.formatter.JsonFormatter;
 
 public class ConsoleAppender implements Appender {
     public Formatter formatter;
 
-    public ConsoleAppender(Formatter formatter){
-        this.formatter = formatter;
+    public ConsoleAppender(){
+        this.formatter = new JsonFormatter();
     }
 
     @Override
@@ -23,6 +24,10 @@ public class ConsoleAppender implements Appender {
     @Override
     public Formatter getFormattAppender() {
         return this.formatter;
+    }
+
+    public void setFormatter(Formatter formatter){
+        this.formatter = formatter;
     }
     
 }

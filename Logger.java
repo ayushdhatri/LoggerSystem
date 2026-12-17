@@ -47,6 +47,7 @@ public class Logger {
         //     appender.append(message);
         // }
         LoggerManager manager = LoggerManager.getInstance();
+        manager.getAsyncLogProcessor().process(message, this.appenders);
 
     }
 
