@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.logging.LogManager;
 
 import LoggerSystem.entities.LogMessage;
 import LoggerSystem.enums.LogLevel;
@@ -38,9 +39,14 @@ public class Logger {
     }
 
     private void callAppender(LogMessage message){
-        for(Appender appender : appenders){
-            appender.append(message);
-        }
+        // here this way we make the call synchrnous, instead what we can do is
+        // get the processor and tell it to process it, like we submit to that processor
+        // and accordingly processor will process it.
+
+        // for(Appender appender : appenders){
+        //     appender.append(message);
+        // }
+        LoggerManager manager = LoggerManager.getInstance();
 
     }
 
