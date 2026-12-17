@@ -9,8 +9,12 @@ public class Main {
         Logger orderServiceLogger = logger1.getLogger("com.service.orderService", LogLevel.INFO);
         
         orderServiceLogger.addAppender(new ConsoleAppender());
-
+        orderServiceLogger.DEBUG("summary created, payemtnt done, order placed");
         orderServiceLogger.INFO("order service completed");
         logger1.getAsyncLogProcessor().shutdown();
+
+        // what if we know try to print debug
+
+
     }
 }

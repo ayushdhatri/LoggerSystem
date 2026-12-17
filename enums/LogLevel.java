@@ -17,6 +17,6 @@ public enum LogLevel {
     }
 
     public boolean isGreaterThanOrEqual(LogLevel level){
-        return this.value <= level.value;
+        return this.value >= level.value;
     }
 }
